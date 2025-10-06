@@ -1,0 +1,443 @@
+<div class="claim-search-container">
+  <!-- Search Form -->
+  <form class="search-form" (ngSubmit)="onSearch()">
+<!-- Wrap inside formGroup -->
+<div [formGroup]="searchForm" 
+     style="display: flex; justify-content: flex-end; margin-bottom: 10px; position: relative; width: 100%;">
+  
+  <label for="quickSearch" style="margin-right: 8px; align-self: center;">Quick Search:</label>
+
+  <div style="position: relative; width: 200px;">
+    <input type="text"
+           id="quickSearch"
+           class="form-control"
+           placeholder="Quick Search"
+           formControlName="quickSearch"
+           (input)="onQuickSearch()">
+
+    <!-- Dropdown -->
+    <ul *ngIf="filteredItems.length" class="quick-search-dropdown">
+      <li *ngFor="let item of filteredItems" (click)="selectQuickItem(item)">
+        {{ item.claimantName }}
+      </li>
+    </ul>
+  </div>
+</div>
+
+    <div class="form-rows">
+      <!-- Column 1 -->
+      <div class="form-group">
+        <label>Claimant Name:</label>
+        <div class="group-inputs">
+          <input type="text" placeholder="First Name" [(ngModel)]="filters.firstName" name="firstName">
+          <input type="text" placeholder="Last Name" [(ngModel)]="filters.lastName" name="lastName">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Claim Number:</label>
+        <input type="text" [(ngModel)]="filters.claimNumber" name="claimNumber" >
+      </div>
+<div class="form-group">
+        <label>From Incident Date: </label>
+        <div class="group-inputs">
+        <input type="text"
+       [value]="formattedIncidentDateFrom"
+       #fromDate
+       (input)="formatDateInput($event,'from')"
+       maxlength="10"
+       placeholder="MM-DD-YYYY">
+       
+          <label>To Incident Date: </label>
+         <input type="text"
+           [value]="formattedIncidentDateTo"
+           (input)="formatDateInput($event, 'to')"
+           maxlength="10"
+           placeholder="MM-DD-YYYY">
+        </div>
+      </div>
+      
+      <div class="form-group">
+        <label>SSN :</label>
+        <div class="group-inputs">
+          <input type="text" maxlength="11"
+                 placeholder="XXX-XX-XXXX"
+                 [(ngModel)]="filters.ssn"
+                 name="ssn"
+                 (input)="formatSSN($event)">
+           <label>Status :</label>
+          <select [(ngModel)]="filters.status" name="status">
+           
+            <option value="Open">Open</option>
+            <option value="Re-open">Re-open</option>
+            <option value="Close">Close</option>
+            <option value="Close">Pending</option>
+          </select>
+        </div>
+      </div>
+      
+
+      <!-- Column 2 -->
+      
+
+      <div class="form-group">
+        <label>Employee Number:</label>
+        <div class="group-inputs">
+          <input type="text" [(ngModel)]="filters.employeeNumber" name="employeeNumber" placeholder="Search">
+          <label>Affiliate ClaimNo:</label>
+          <input type="text" [(ngModel)]="filters.affiliateClaimNumber" name="affiliateClaimNumber" placeholder="Search">
+        </div>
+      </div>
+		<div class="form-group">
+        <label>Examiner:</label>
+        <input type="text" [(ngModel)]="filters.examiner" name="examiner" placeholder="Search">
+      </div>
+
+      <div class="form-group">
+        <label>Employer:</label>
+        <input type="text" [(ngModel)]="filters.employer" name="employer" placeholder="Search">
+      </div>
+      <div class="form-group">
+        <label>Program:</label>
+        <input type="text" [(ngModel)]="filters.program" name="program" placeholder="Search">
+      </div>
+
+      
+      <!-- Column 3 -->
+      
+
+      <div class="form-group">
+        <label>Claimant Type:</label>
+        <select [(ngModel)]="filters.claimantType" name="claimantType">
+          <option value="Individual">Individual</option>
+          <option value="Company">Company</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Organization 1:</label>
+        <select [(ngModel)]="filters.organization1" name="organization1" >
+         
+          <option value="Org1">Organization 1</option>
+          <option value="Org2">Organization 2</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Organization 2:</label>
+        <select [(ngModel)]="filters.organization2" name="organization2">
+         
+          <option value="OrgA">Organization A</option>
+          <option value="OrgB">Organization B</option>
+        </select>
+      </div>
+
+		<div class="form-group">
+        <label>Jurisdiction Claim No. :</label>
+        <input type="text" [(ngModel)]="filters.jurisdictionClaim" name="jurisdictionClaim" placeholder="Search">
+      </div>
+		
+      <!-- Column 4 -->
+      <div class="form-group">
+        <label>Broker Name:</label>
+        <select [(ngModel)]="filters.brokerName" name="brokerName">
+          <option value="">Select</option>
+          <option value="Broker1">Broker 1</option>
+          <option value="Broker2">Broker 2</option>
+        </select>
+      </div>
+
+      
+      <div class="form-group">
+        <label>E-mail ID:</label>
+        <input type="email" [(ngModel)]="filters.email" name="email" placeholder="Search">
+      </div>
+		<div class="form-group">
+        <label>Phone Number:</label>
+        <input type="text" [(ngModel)]="filters.phoneNumber" name="phoneNumber" placeholder="Search">
+      </div>
+		
+      <div class="form-group">
+        <label>DOB:</label>
+        <input type="date" [(ngModel)]="filters.dob" name="dob">
+      </div>
+
+      <div class="form-group">
+        <label>Adjusting Officer:</label>
+        <select [(ngModel)]="filters.adjustingOfficer" name="adjustingOfficer">
+          <option value="">Select</option>
+          <option value="Officer1">Officer 1</option>
+          <option value="Officer2">Officer 2</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Buttons -->
+   <div class="button-bar"style="display: flex; gap: 10px; align-items: center;">
+      <button type="submit" class="button-search" (click)="onSearch()">Search</button>
+      <button type="button" class="button-reset" (click)="onReset()">Reset</button>
+  <!--     <!-- Export Dropdown
+  <div class="dropdown" style="display: inline-block;">
+    <button class="button-download dropdown-toggle" 
+            type="button" 
+            [disabled]="!results || results.length === 0" 
+            data-bs-toggle="dropdown" 
+            aria-expanded="false">
+      Download
+    </button>
+    <ul class="dropdown-menu">
+      <li><a class="dropdown-item" href="#" (click)="onDownload('csv')">CSV</a></li>
+      <li><a class="dropdown-item" href="#" (click)="onDownload('xlsx')">XLSX</a></li>
+    </ul>
+  </div>
+</div> -->
+  <div class="dropdown" [class.show]="showDownloadOptions">
+  <button class="btn btn-primary dropdown-toggle" type="button"
+          (click)="toggleDownloadOptions()" [disabled]="(!results || results.length === 0) && (!selectedRows || selectedRows.length === 0)">
+    Download
+  </button>
+  <div class="dropdown-menu" [class.show]="showDownloadOptions">
+    <button class="dropdown-item" type="button" (click)="onDownload('csv')">CSV</button>
+    <button class="dropdown-item" type="button" (click)="onDownload('xlsx')">XLSX</button>
+  </div>
+</div>
+</div>
+  </form>
+  
+<div class="claim-search-container">
+  <!-- Your Search Form Above -->
+  <form class="search-form">
+    <!-- existing form fields here -->
+  </form>
+
+   <!-- Data Grid -->
+<div class="claim-search-container">
+  <!-- Your Search Form Above -->
+  <form class="search-form">
+    <!-- existing form fields here -->
+  </form>
+
+  <!-- Data Grid -->
+  <div class="data-grid-container">
+    <table class="data-grid">
+      <thead>
+        <tr >
+         <th class="col-select"><input type="checkbox" [(ngModel)]="selectAll" (change)="toggleAll()" >SELECTALL</th>
+		 <th>CLAIM <span class="sort-filter-icons"><i class="fa"
+       [ngClass]="{
+         'fa-sort': sortColumn !== 'claim',
+         'fa-sort-up': sortColumn === 'claim' && sortDirection === 'asc',
+         'fa-sort-down': sortColumn === 'claim' && sortDirection === 'desc'
+       }"
+       (click)="sortData('claim')">
+    </i></span></th>
+          <th >
+  Claim ID
+  <span class="sort-filter-icons">
+    <i class="fa"
+       [ngClass]="{
+         'fa-sort': sortColumn !== 'claim_id',
+         'fa-sort-up': sortColumn === 'claim_id' && sortDirection === 'asc',
+         'fa-sort-down': sortColumn === 'claim_id' && sortDirection === 'desc'
+       }"
+       (click)="sortData('claim_id')">
+    </i>
+  </span>
+</th>
+
+          <th>ADJ OFFICE<span class="sort-filter-icons">
+          <i class="fa"
+             [ngClass]="{
+               'fa-sort': sortColumn !== 'adjusting_office',
+               'fa-sort-up': sortColumn === 'adjusting_office' && sortDirection === 'asc',
+               'fa-sort-down': sortColumn === 'adjusting_office' && sortDirection === 'desc'
+             }"
+             (click)="sortData('adjusting_office')">
+          </i></span></th>
+          <th>CLAIMANT <span class="sort-filter-icons"><i class="fa"
+             [ngClass]="{
+               'fa-sort': sortColumn !== 'claimant',
+               'fa-sort-up': sortColumn === 'claimant' && sortDirection === 'asc',
+               'fa-sort-down': sortColumn === 'claimant' && sortDirection === 'desc'
+             }"
+             (click)="sortData('claimant')">
+          </i></span></th>
+          <th>SSN <span class="sort-filter-icons"><i class="fa"
+          [ngClass]="{
+               'fa-sort': sortColumn !== 'ssn',
+               'fa-sort-up': sortColumn === 'ssn' && sortDirection === 'asc',
+               'fa-sort-down': sortColumn === 'ssn' && sortDirection === 'desc'
+             }"
+             (click)="sortData('ssn')">
+             </i></span></th>
+          <th>STATUS <span class="sort-filter-icons"><i class="fa"
+             [ngClass]="{
+               'fa-sort': sortColumn !== 'status',
+               'fa-sort-up': sortColumn === 'status' && sortDirection === 'asc',
+               'fa-sort-down': sortColumn === 'status' && sortDirection === 'desc'
+             }"
+             (click)="sortData('status')">
+          </i></span></th>
+          <th>INCIDENT DATE <span class="sort-filter-icons"><i class="fa"
+             [ngClass]="{
+               'fa-sort': sortColumn !== 'incident_date',
+               'fa-sort-up': sortColumn === 'incident_date' && sortDirection === 'asc',
+               'fa-sort-down': sortColumn === 'incident_date' && sortDirection === 'desc'
+             }"
+             (click)="sortData('incident_date')">
+          </i></span></th>
+          <th>INCIDENT_TYPE <span class="sort-filter-icons"><i class="fa"
+             [ngClass]="{
+               'fa-sort': sortColumn !== 'incident_type',
+               'fa-sort-up': sortColumn === 'incident_type' && sortDirection === 'asc',
+               'fa-sort-down': sortColumn === 'incident_type' && sortDirection === 'desc'
+             }"
+             (click)="sortData('incident_type')"></i></span></th>
+          <th>BROKER NAME <span class="sort-filter-icons"><i class="fa"
+             [ngClass]="{
+               'fa-sort': sortColumn !== 'broker_name',
+               'fa-sort-up': sortColumn === 'broker_name' && sortDirection === 'asc',
+               'fa-sort-down': sortColumn === 'broker_name' && sortDirection === 'desc'
+             }"
+             (click)="sortData('broker_name')"></i></span></th>
+          <th>INSURED <span class="sort-filter-icons"><i class="fa"
+             [ngClass]="{
+               'fa-sort': sortColumn !== 'insured',
+               'fa-sort-up': sortColumn === 'insured' && sortDirection === 'asc',
+               'fa-sort-down': sortColumn === 'insured' && sortDirection === 'desc'
+             }"
+             (click)="sortData('insured')"></i></span></th>
+
+          <!-- New Fields -->
+          <th>INSURER <span class="sort-filter-icons"><i class="fa"
+             [ngClass]="{
+               'fa-sort': sortColumn !== 'insurer',
+               'fa-sort-up': sortColumn === 'insurer' && sortDirection === 'asc',
+               'fa-sort-down': sortColumn === 'insurer' && sortDirection === 'desc'
+             }"
+             (click)="sortData('insurer')"></i></span></th>
+          <th>EXAMINER <span class="sort-filter-icons"><i class="fa"
+             [ngClass]="{
+               'fa-sort': sortColumn !== 'examiner',
+               'fa-sort-up': sortColumn === 'examiner' && sortDirection === 'asc',
+               'fa-sort-down': sortColumn === 'examiner' && sortDirection === 'desc'
+             }"
+             (click)="sortData('examiner')"></i></span></th>
+          <th>SUPERVISOR <span class="sort-filter-icons"><i class="fa"
+             [ngClass]="{
+               'fa-sort': sortColumn !== 'supervisor',
+               'fa-sort-up': sortColumn === 'supervisor' && sortDirection === 'asc',
+               'fa-sort-down': sortColumn === 'supervisor' && sortDirection === 'desc'
+             }"
+             (click)="sortData('supervisor')"></i></span></th>
+          <th>ACCEPTED <span class="sort-filter-icons"><i class="fa"
+             [ngClass]="{
+               'fa-sort': sortColumn !== 'accepted',
+               'fa-sort-up': sortColumn === 'accepted' && sortDirection === 'asc',
+               'fa-sort-down': sortColumn === 'accepted' && sortDirection === 'desc'
+             }"
+             (click)="sortData('accepted')"></i></span></th>
+          <th>DENIED <span class="sort-filter-icons"><i class="fa"
+             [ngClass]="{
+               'fa-sort': sortColumn !== 'denied',
+               'fa-sort-up': sortColumn === 'denied' && sortDirection === 'asc',
+               'fa-sort-down': sortColumn === 'denied' && sortDirection === 'desc'
+             }"
+             (click)="sortData('denied')"></i></span></th>
+          <th>CLOSED <span class="sort-filter-icons"><i class="fa"
+             [ngClass]="{
+               'fa-sort': sortColumn !== 'closed',
+               'fa-sort-up': sortColumn === 'closed' && sortDirection === 'asc',
+               'fa-sort-down': sortColumn === 'closed' && sortDirection === 'desc'
+             }"
+             (click)="sortData('closed')"></i></span></th>
+          <th>EMPLOYEE <span class="sort-filter-icons"><i class="fa"
+             [ngClass]="{
+               'fa-sort': sortColumn !== 'employee',
+               'fa-sort-up': sortColumn === 'employee' && sortDirection === 'asc',
+               'fa-sort-down': sortColumn === 'employee' && sortDirection === 'desc'
+             }"
+             (click)="sortData('employee')"></i></span></th>
+          <th>JURISDICTION <span class="sort-filter-icons"><i class="fa"
+             [ngClass]="{
+               'fa-sort': sortColumn !== 'jurisdiction',
+               'fa-sort-up': sortColumn === 'jurisdiction' && sortDirection === 'asc',
+               'fa-sort-down': sortColumn === 'jurisdiction' && sortDirection === 'desc'
+             }"
+             (click)="sortData('jurisdiction')"></i></span></th>
+          <th>JURISDICTION CLAIM NUMBER <span class="sort-filter-icons"><i class="fa"
+             [ngClass]="{
+               'fa-sort': sortColumn !== 'jurisdiction_claim_number',
+               'fa-sort-up': sortColumn === 'jurisdiction_claim_number' && sortDirection === 'asc',
+               'fa-sort-down': sortColumn === 'jurisdiction_claim_number' && sortDirection === 'desc'
+             }"
+             (click)="sortData('jurisdiction_claim_number')"></i></span></th>
+          <th>BODY PART <span class="sort-filter-icons"><i class="fa"
+             [ngClass]="{
+               'fa-sort': sortColumn !== 'body_part',
+               'fa-sort-up': sortColumn === 'body_part' && sortDirection === 'asc',
+               'fa-sort-down': sortColumn === 'body_part' && sortDirection === 'desc'
+             }"
+             (click)="sortData('body_part')"></i></span></th>
+          <th>ORG1 <span class="sort-filter-icons"><i class="fa"
+             [ngClass]="{
+               'fa-sort': sortColumn !== 'org1_code',
+               'fa-sort-up': sortColumn === 'org1_code' && sortDirection === 'asc',
+               'fa-sort-down': sortColumn === 'org1_code' && sortDirection === 'desc'
+             }"
+             (click)="sortData('org1_code')"></i></span></th>
+          <th>ORG2 <span class="sort-filter-icons"><i class="fa"
+             [ngClass]="{
+               'fa-sort': sortColumn !== 'org2_code',
+               'fa-sort-up': sortColumn === 'org2_code' && sortDirection === 'asc',
+               'fa-sort-down': sortColumn === 'org2_code' && sortDirection === 'desc'
+             }"
+             (click)="sortData('org2_code')"></i></span></th>
+          <th>ADD DATE <span class="sort-filter-icons"><i class="fa"
+             [ngClass]="{
+               'fa-sort': sortColumn !== 'add_date',
+               'fa-sort-up': sortColumn === 'add_date' && sortDirection === 'asc',
+               'fa-sort-down': sortColumn === 'add_date' && sortDirection === 'desc'
+             }"
+             (click)="sortData('add_date')"></i></span></th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let claim of claims ;trackBy: trackByClaimId">
+          <td class="col-select"><input type="checkbox" name="selectRow" [(ngModel)]="claim.selected" (change)="checkIfAllSelected()" /></td>
+  <td><a [href]="'https://example.com/claims/' + claim.claim" target="_blank">{{ claim.claim }}</a>&nbsp;&nbsp;&nbsp;<i class="fas fa-link icon-link"></i></td>
+  <td>{{ claim.claim_id }}</td>
+  <td>{{ claim.adjusting_office }}</td>
+  <td>{{ claim.claimant }}</td>
+  <td>{{ claim.ssn }}</td>
+  <td>
+  {{ claim.status }}
+   <span class="status-badge" *ngIf="claim.status === 'Open' || claim.status === 'Reopen'">
+    R
+  </span>
+  </td>
+  <td>{{ claim.incident_date }}</td>
+  <td>{{ claim.incident_type }}</td>
+  <td>{{ claim.broker_name }}</td>
+  <td>{{ claim.insured }}</td>
+  <td>{{ claim.insurer }}</td>
+  <td>{{ claim.examiner }}</td>
+  <td>{{ claim.supervisor }}</td>
+  <td>{{ claim.accepted }}</td>
+  <td>{{ claim.denied }}</td>
+  <td>{{ claim.closed }}</td>
+  <td>{{ claim.employee }}</td>
+  <td>{{ claim.jurisdiction }}</td>
+  <td>{{ claim.jurisdiction_claim_number }}</td>
+  <td>{{ claim.body_part }}</td>
+  <td>{{ claim.org1_code }}</td>
+  <td>{{ claim.org2_code }}</td>
+  <td>{{ claim.add_date }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+

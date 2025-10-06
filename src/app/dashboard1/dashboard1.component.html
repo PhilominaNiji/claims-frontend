@@ -1,0 +1,36 @@
+<!-- <div class="dashboard-container">
+  <h1>Claims Dashboard</h1>
+
+  <div *ngIf="loading">Loading claims...</div>
+ 
+
+  <table class="claims-table" *ngIf="!loading && !error">
+    <thead>
+      <tr>
+        <th>Claim ID</th>
+        <th>Office Code</th>
+        <th>Status</th>
+        <th>Incident Date</th>
+        <th>Jurisdiction</th>
+        <th>Actions</th> Add Actions column
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let claim of claims">
+        <td>{{ claim.claim_id }}</td>
+        <td>{{ claim.adjusting_office }}</td>
+        <td>{{ claim.status }}</td>
+        <td>{{ claim.incident_date }}</td>
+        <td>{{ claim.jurisdiction }}</td>
+        <td>
+        CRUD Buttons
+        <button (click)="editClaim(claim)">Edit</button>
+        <button (click)="deleteClaim(claim.claim_id)">Delete</button>
+      </td>
+      </tr>
+    </tbody>
+  </table>
+  Add New Claim Button
+<button (click)="addNewClaim()">Add New Claim</button>
+</div>
+ -->
